@@ -8,6 +8,7 @@ const LS_SETTINGS_KEY = "keybr.rs.settings";
 const LS_RESULTS_KEY = "keybr.rs.results";
 
 let profileId = null;
+let hasServer = false;
 let settings = { ...DEFAULT_SETTINGS };
 let results = [];
 let activeView = null;
@@ -49,6 +50,7 @@ async function persistSettings(nextSettings) {
   if (activeView?.onSettingsChanged) {
     activeView.onSettingsChanged(settings);
   }
+  if (!hasServer) return;
   try {
     await fetch("/api/settings", {
       method: "PUT",
@@ -61,6 +63,7 @@ async function persistSettings(nextSettings) {
 async function recordResult(record) {
   results.push(record);
   saveLocalBackup();
+  if (!hasServer) return;
   try {
     await fetch("/api/results", {
       method: "POST",
@@ -71,6 +74,21 @@ async function recordResult(record) {
 }
 
 async function importResults(records) {
+  if (!hasServer) {
+    const existing = new Set(results.map((r) => `${r.time_stamp_ms}:${r.length}:${r.time_ms}`));
+    for (const r of records) {
+      if (r && typeof r.time_stamp_ms === "number" && typeof r.length === "number") {
+        const key = `${r.time_stamp_ms}:${r.length}:${r.time_ms}`;
+        if (!existing.has(key)) {
+          existing.add(key);
+          results.push(r);
+        }
+      }
+    }
+    results.sort((a, b) => a.time_stamp_ms - b.time_stamp_ms);
+    saveLocalBackup();
+    return;
+  }
   const res = await fetch("/api/import", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -87,6 +105,7 @@ async function importResults(records) {
 async function clearAllResults() {
   results = [];
   saveLocalBackup();
+  if (!hasServer) return;
   await fetch("/api/results", { method: "DELETE" });
 }
 
@@ -112,6 +131,7 @@ function navigate(route, push = true) {
   const main = document.getElementById("app-main");
   const ctx = {
     getProfileId: () => profileId,
+    isServerBacked: () => hasServer,
     getSettings: () => settings,
     getResults: () => results,
     updateSettings: (patch) => persistSettings(patch),
@@ -142,8 +162,10 @@ async function main() {
 
   try {
     const resp = await fetch("/api/bootstrap");
-    if (resp.ok) {
+    const ct = resp.headers.get("content-type") || "";
+    if (resp.ok && ct.includes("application/json")) {
       const data = await resp.json();
+      hasServer = true;
       profileId = data.profile_id;
       if (data.settings) {
         settings = { ...DEFAULT_SETTINGS, ...data.settings };

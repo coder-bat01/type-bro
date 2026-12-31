@@ -10,9 +10,10 @@ Focused solely on **Practice**, **Typing Test**, and **Profile** analytics — i
 [![WebAssembly](https://img.shields.io/badge/WebAssembly-wasm--pack-654FF0?logo=webassembly&logoColor=white)](https://rustwasm.github.io/wasm-pack/)
 [![Axum](https://img.shields.io/badge/Backend-Axum%200.8-2b3137)](https://github.com/tokio-rs/axum)
 [![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Live Demo](https://img.shields.io/badge/Demo-type--bro--typing.web.app-FFCA28?logo=firebase&logoColor=black)](https://type-bro-typing.web.app)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](./LICENSE)
 
-[Features](#features) · [Quick Start](#quick-start) · [Controls](#controls--shortcuts) · [Architecture](#architecture) · [API](#api-reference) · [Privacy](#persistence--privacy)
+[Live Demo](https://type-bro-typing.web.app) · [Features](#features) · [Quick Start](#quick-start) · [Controls](#controls--shortcuts) · [Architecture](#architecture) · [API](#api-reference) · [Privacy](#persistence--privacy)
 
 <br />
 
@@ -78,6 +79,15 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser.
 | `PORT`    | `3000`      | Server listening port               |
 | `DB_PATH` | `keybr.db`  | SQLite database file path           |
 | `WEB_DIR` | `web`       | Directory serving frontend assets   |
+
+### Deploy to Firebase Hosting (Static WASM Mode)
+
+When served without `keybr-server`, the app automatically detects that `/api/bootstrap` is unavailable and runs **Practice**, **Typing Test**, and **Profile** analytics completely in WebAssembly with `localStorage` persistence.
+
+```bash
+wasm-pack build crates/keybr-wasm --target web --out-dir ../../web/pkg --release
+npx firebase-tools deploy --only hosting
+```
 
 ## Controls & Shortcuts
 

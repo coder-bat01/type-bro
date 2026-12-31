@@ -552,3 +552,96 @@ fn build_session(
     };
     TestSession::new(config.duration, config.text_input, stream)
 }
+
+#[derive(Serialize)]
+struct ProfileLessonPoint {
+    index: usize,
+    time_stamp_ms: u64,
+    speed_cpm: f64,
+    accuracy: f64,
+    score: f64,
+    length: usize,
+}
+
+#[derive(Serialize)]
+struct ProfileResponse {
+    all_time: SummaryStats,
+    today: SummaryStats,
+    streaks: AccuracyStreaks,
+    daily: Vec<keybr_core::DailyStats>,
+    key_stats: Vec<keybr_core::KeyStats>,
+    lesson_keys: Vec<LessonKey>,
+    keyboard_keys: Vec<KeyDef>,
+    lessons: Vec<ProfileLessonPoint>,
+}
+
+#[wasm_bindgen]
+pub fn compute_profile(
+    results_json: &str,
+    layout_str: &str,
+    target_speed_cpm: f64,
+    now_ms: f64,
+) -> Result<JsValue, JsValue> {
+    let model = PhoneticModel::from_bytes(MODEL_EN)
+        .map_err(|e| JsValue::from_str(&e.to_string()))?;
+    let words: Vec<String> = serde_json::from_str(WORDS_EN_JSON)
+        .map_err(|e| JsValue::from_str(&e.to_string()))?;
+    let all_results: Vec<ResultRecord> = serde_json::from_str(results_json).unwrap_or_default();
+    let layout: LayoutId =
+        serde_json::from_str(&format!("\"{}\"", layout_str)).unwrap_or(LayoutId::EnUs);
+    let target_cpm = target_speed_cpm.clamp(75.0, 750.0);
+
+    let family = layout.family();
+    let filtered: Vec<ResultRecord> = all_results
+        .into_iter()
+        .filter(|r| r.layout.family() == family && r.validate())
+        .collect();
+
+    let all_time = SummaryStats::from_results(&filtered);
+    let today_key = day_key_from_ms(now_ms as u64);
+    let today_results: Vec<ResultRecord> = filtered
+        .iter()
+        .filter(|r| day_key_from_ms(r.time_stamp_ms) == today_key)
+        .cloned()
+        .collect();
+    let today = SummaryStats::from_results(&today_results);
+    let streaks = AccuracyStreaks::compute(&filtered);
+    let daily = daily_stats(&filtered);
+
+    let guided_settings = GuidedSettings {
+        layout,
+        target_speed_cpm: target_cpm,
+        ..Default::default()
+    };
+    let guided = GuidedLesson::new(guided_settings, &model, &words);
+    let letters = guided.ordered_letters();
+    let key_stats_map = KeyStatsMap::build(&letters, &filtered);
+    let lesson_keys = guided.update(&key_stats_map).keys;
+    let key_stats = key_stats_map.iter().cloned().collect();
+    let keyboard_keys = Keyboard::new(layout).keys;
+
+    let lessons: Vec<ProfileLessonPoint> = filtered
+        .iter()
+        .enumerate()
+        .map(|(i, r)| ProfileLessonPoint {
+            index: i + 1,
+            time_stamp_ms: r.time_stamp_ms,
+            speed_cpm: r.speed_cpm(),
+            accuracy: r.accuracy(),
+            score: r.score(),
+            length: r.length,
+        })
+        .collect();
+
+    let resp = ProfileResponse {
+        all_time,
+        today,
+        streaks,
+        daily,
+        key_stats,
+        lesson_keys,
+        keyboard_keys,
+        lessons,
+    };
+    serde_wasm_bindgen::to_value(&resp).map_err(|e| JsValue::from_str(&e.to_string()))
+}

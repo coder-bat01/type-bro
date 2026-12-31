@@ -1,3 +1,4 @@
+import { compute_profile } from "/pkg/keybr_wasm.js";
 import {
   escHtml,
   formatDurationMs,
@@ -15,11 +16,20 @@ export function mountProfile(container, ctx) {
 
   async function loadProfile() {
     const s = ctx.getSettings();
-    const res = await fetch(
-      `/api/profile?layout=${encodeURIComponent(s.layout)}&target_speed_cpm=${encodeURIComponent(s.target_speed_cpm)}`
-    );
-    if (!res.ok) throw new Error("Failed to load profile");
-    profileData = await res.json();
+    if (ctx.isServerBacked()) {
+      const res = await fetch(
+        `/api/profile?layout=${encodeURIComponent(s.layout)}&target_speed_cpm=${encodeURIComponent(s.target_speed_cpm)}`
+      );
+      if (!res.ok) throw new Error("Failed to load profile");
+      profileData = await res.json();
+    } else {
+      profileData = compute_profile(
+        JSON.stringify(ctx.getResults()),
+        s.layout,
+        Number(s.target_speed_cpm) || 175,
+        Date.now()
+      );
+    }
     render();
   }
 
@@ -71,7 +81,11 @@ export function mountProfile(container, ctx) {
       <div class="toolbar-card">
         <div>
           <strong>Local Profile</strong>
-          <span class="control-label" style="margin-left:0.5rem">ID: ${escHtml(pid.slice(0, 8))}… (saved via cookie + SQLite)</span>
+          <span class="control-label" style="margin-left:0.5rem">${
+            ctx.isServerBacked()
+              ? `ID: ${escHtml(pid.slice(0, 8))}… (saved via cookie + SQLite)`
+              : "Saved locally in this browser"
+          }</span>
         </div>
         <div class="control-group">
           <button id="prof-export" type="button">Export JSON</button>
