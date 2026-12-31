@@ -3,4 +3,5 @@
 /keybr.db-shm
 /keybr.db-wal
 /web/pkg
+/.firebase
 /.DS_Store
