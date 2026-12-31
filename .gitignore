@@ -1,0 +1,6 @@
+/target
+/keybr.db
+/keybr.db-shm
+/keybr.db-wal
+/web/pkg
+/.DS_Store

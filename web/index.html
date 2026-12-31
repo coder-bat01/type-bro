@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>keybr.rs — Touch Typing Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700&family=Roboto+Mono:wght@400;500;600&family=Ubuntu+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <main id="app-main" class="main-stage">
+        <div class="loading-state">Loading typing engine…</div>
+      </main>
+
+      <aside id="sidebar" class="sidebar" aria-label="Navigation">
+        <button id="btn-sidebar-toggle" class="sidebar-collapse-btn" type="button" title="Collapse / expand sidebar">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+        </button>
+
+        <div class="sidebar-profile">
+          <div class="identicon" aria-hidden="true">KB</div>
+          <div class="profile-label">Local Typist</div>
+        </div>
+
+        <div class="sidebar-quick-icons">
+          <button id="btn-theme-toggle" class="icon-tool-btn" type="button" title="Toggle Light / Dark theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+          <button id="btn-text-cycle" class="icon-tool-btn" type="button" title="Cycle text size (AA)">
+            <span style="font-weight:700;font-size:13px;letter-spacing:-0.04em">AA</span>
+          </button>
+          <button id="btn-fullscreen" class="icon-tool-btn" type="button" title="Toggle fullscreen">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/practice" class="side-link" data-nav="practice">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+            <span>Practice</span>
+          </a>
+          <a href="/typing-test" class="side-link" data-nav="typing-test">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            <span>Typing Test</span>
+          </a>
+          <a href="/profile" class="side-link" data-nav="profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+            <span>Profile</span>
+          </a>
+          <button id="btn-open-settings" class="side-link side-link-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-brand">keybr.rs</div>
+          <div class="sidebar-note">
+            Inspired by <a href="https://www.keybr.com" target="_blank" rel="noopener noreferrer">keybr.com</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="help-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 id="help-title">How keybr.rs Works</h2>
+          <button id="btn-close-help" class="icon-btn" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body help-body">
+          <p><strong>Adaptive Practice:</strong> Lessons start with 6 frequent letters and unlock the next key automatically once every active key reaches your <em>Target speed</em>.</p>
+          <p><strong>Touch Typing Posture:</strong> Rest your left fingers on <code>A S D F</code>, right fingers on <code>J K L ;</code>, and thumbs on <code>Space</code> as shown by the keyboard hand overlay.</p>
+          <p><strong>2 Layout Modes:</strong> Click the layout icon in the top-right cluster to switch between <em>Full</em> (Metrics + Typing + Keyboard) and <em>Compact</em> (Metrics + Typing).</p>
+          <p><strong>Free Move &amp; Zoom:</strong> Press and drag the typing text or keyboard anywhere—releasing turns moving off automatically. Hold click and scroll the wheel up/down to zoom text or keyboard size. Overlapping sections softly blur the background section.</p>
+          <p><strong>Shortcuts:</strong> <code>Enter</code> activates typing · <code>Esc</code> or <code>Ctrl+R</code> resets current lesson · <code>Ctrl+Enter</code> skips lesson.</p>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-done-help" class="btn-accent" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 id="settings-title">Settings</h2>
+          <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div id="settings-body" class="modal-body"></div>
+        <div class="modal-footer">
+          <button id="btn-reset-settings" class="btn-ghost" type="button">Reset Defaults</button>
+          <button id="btn-save-settings" class="btn-accent" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
