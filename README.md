@@ -6,12 +6,6 @@ A minimal, fast touch-typing practice app built with **Rust** (`axum` + `wasm-pa
   <img src="docs/screenshot.png" alt="type bro practice view" width="900" />
 </p>
 
-## Screenshots
-
-| Hand Placement Guide | Profile Analytics |
-| --- | --- |
-| ![Hand placement overlay](docs/screenshot-hands.png) | ![Profile analytics charts](docs/screenshot-profile.png) |
-
 ## Features
 
 - **Adaptive Practice**
