@@ -2,6 +2,16 @@
 
 A minimal, fast touch-typing practice app built with **Rust** (`axum` + `wasm-pack` + SQLite) and a lightweight vanilla HTML/CSS/JS frontend. Inspired by [keybr.com](https://github.com/aradzie/keybr.com), focused solely on **Practice**, **Typing Test**, and **Profile** analytics.
 
+<p align="center">
+  <img src="docs/screenshot.png" alt="type bro practice view" width="900" />
+</p>
+
+## Screenshots
+
+| Hand Placement Guide | Profile Analytics |
+| --- | --- |
+| ![Hand placement overlay](docs/screenshot-hands.png) | ![Profile analytics charts](docs/screenshot-profile.png) |
+
 ## Features
 
 - **Adaptive Practice**
