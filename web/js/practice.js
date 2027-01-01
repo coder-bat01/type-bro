@@ -237,11 +237,6 @@ export function mountPractice(container, ctx) {
           <span class="metric-v">${summary.count ? Math.round(summary.score.last) : 0}</span>
           ${summary.count > 1 ? deltaBadge(summary.score.delta, false, true) : ""}
         </span>
-        <label class="target-inline" title="Target speed to unlock next letter">
-          <span>Target:</span>
-          <input id="prac-target-input" type="number" min="${s.speed_unit === "cpm" ? 75 : 15}" max="${s.speed_unit === "cpm" ? 750 : 150}" step="${s.speed_unit === "cpm" ? 5 : 1}" value="${displayTarget}" />
-          <span>${u}</span>
-        </label>
       </div>
 
       <div class="ind-label">All keys:</div>
@@ -249,13 +244,20 @@ export function mountPractice(container, ctx) {
 
       <div class="ind-label">Current key:</div>
       <div class="current-key-line">
-        ${
-          focusedKey
-            ? `<span class="key-tile included focused">${escHtml(focusedKey.letter.label.toUpperCase())}</span>
-               <span>Best typing speed: <strong>${currentBestTxt}</strong></span>
-               <span>${lrTxt}</span>`
-            : `<span>All keys reached target speed (<strong>${displayTarget}${u}</strong>)!</span>`
-        }
+        <div class="current-key-main">
+          ${
+            focusedKey
+              ? `<span class="key-tile included focused">${escHtml(focusedKey.letter.label.toUpperCase())}</span>
+                 <span>Best typing speed: <strong>${currentBestTxt}</strong></span>
+                 <span>${lrTxt}</span>`
+              : `<span>All keys reached target speed (<strong>${displayTarget}${u}</strong>)!</span>`
+          }
+        </div>
+        <label class="target-inline" title="Target speed to unlock next letter">
+          <span>Target:</span>
+          <input id="prac-target-input" type="number" min="${s.speed_unit === "cpm" ? 75 : 15}" max="${s.speed_unit === "cpm" ? 750 : 150}" step="${s.speed_unit === "cpm" ? 5 : 1}" value="${displayTarget}" />
+          <span>${u}</span>
+        </label>
       </div>
 
       ${
