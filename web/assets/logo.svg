@@ -1,0 +1,8 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="44" height="44" rx="11" fill="#232222" stroke="#585454" stroke-width="2"/>
+  <rect x="6" y="5" width="36" height="33" rx="8" fill="#2E2D2D"/>
+  <!-- Crisp geometric monospace 't' -->
+  <path d="M16.2 12.2H20.4V17.4H24.4V20.8H20.4V26.6C20.4 27.6 20.9 28.2 21.9 28.2H24.2V31.5H20.8C17.8 31.5 16.2 29.8 16.2 26.8V20.8H13.3V17.4H16.2V12.2Z" fill="#F0EDED"/>
+  <!-- Signature amber typing caret -->
+  <rect x="28.2" y="12.2" width="4.4" height="19.3" rx="1.6" fill="#E3A449"/>
+</svg>

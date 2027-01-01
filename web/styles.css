@@ -260,25 +260,19 @@ html, body {
   padding-top: 0.25rem;
 }
 
-.identicon {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #dce6f5 0%, #c6d7ef 50%, #e7ddf3 100%);
-  color: #3d475c;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 1rem;
-  border: 1px solid var(--border);
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  display: block;
+  border-radius: 11px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  user-select: none;
 }
 
-.sidebar.collapsed .identicon {
+.sidebar.collapsed .brand-logo {
   width: 32px;
   height: 32px;
-  font-size: 0.78rem;
+  border-radius: 8px;
 }
 
 .profile-label {
@@ -286,6 +280,18 @@ html, body {
   font-weight: 500;
   color: var(--ink);
   text-align: center;
+}
+
+.brand-wordmark {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.brand-underscore {
+  color: #e3a449;
 }
 
 .sidebar-quick-icons {

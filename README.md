@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="web/assets/logo.svg" alt="type_bro logo" width="60" height="60" />
+
 # type bro
 
 **A minimal, fast touch-typing practice app built with Rust, WebAssembly, and SQLite.**
